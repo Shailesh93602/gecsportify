@@ -7,6 +7,11 @@ require('dotenv').config();
 
 const port = process.env.PORT || 3000;
 
+// Admin login comes from the environment; with either value unset nobody is admin.
+const isAdmin = (user, pass) =>
+    Boolean(process.env.ADMIN_USER && process.env.ADMIN_PASSWORD) &&
+    user === process.env.ADMIN_USER && pass === process.env.ADMIN_PASSWORD;
+
 
 const conn = require("./db/conn");
 
@@ -61,7 +66,7 @@ app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({ extended: false}));
 
 
-mongoose.connect("mongodb+srv://shailesh93602:Shailesh200@sportifydb.jdckl7j.mongodb.net/players");
+mongoose.connect(process.env.MONGODB_URI);
 
 var db = mongoose.connection;
 
@@ -234,7 +239,7 @@ app.get('/aplayers', async (req, res) => {
     var user = req.query.username;
     var pass = req.query.password;
   
-    if (user === "cricketadmin@sportify" && pass === "sportifyadmin") {
+    if (isAdmin(user, pass)) {
       try {
         const page = parseInt(req.query.page) || 1; // Get the current page from the query parameters
         const pageSize = parseInt(req.query.pageSize) || 10; // Get the page size from the query parameters
@@ -267,7 +272,7 @@ app.get('/aplayers', async (req, res) => {
 app.post('/aplayers', async (req, res) => {
     var user = req.body.username;
     var pass = req.body.password;
-    if(user == "cricketadmin@sportify" && pass == "sportifyadmin"){
+    if(isAdmin(user, pass)){
         try {
             const page = parseInt(req.query.page) || 1; // Get the current page from the query parameters
             const pageSize = parseInt(req.query.pageSize) || 10; // Get the page size from the query parameters
@@ -344,7 +349,7 @@ app.post('/teamval', async function(req, res) {
       const pageSize = parseInt(req.query.pageSize) || 10; // Get the page size from the query parameters
   
       // Redirect back to the same page with the same pagination settings
-      res.redirect(`/aplayers?page=${page}&pageSize=${pageSize}&username=cricketadmin@sportify&password=sportifyadmin`);
+      res.redirect(`/aplayers?page=${page}&pageSize=${pageSize}&username=${encodeURIComponent(process.env.ADMIN_USER)}&password=${encodeURIComponent(process.env.ADMIN_PASSWORD)}`);
 
     } catch (err) {
       console.error(err);
@@ -360,8 +365,8 @@ app.post('/teamval', async function(req, res) {
 const transporter = nodemailer.createTransport({
   service: 'outlook',
   auth: {
-    user: "sportifygec@outlook.com",
-    pass: "admingec@2023"
+    user: process.env.SMTP_USER,
+    pass: process.env.SMTP_PASSWORD
   }
 });
 
