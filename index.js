@@ -88,13 +88,13 @@ app.get('/teams', (req, res) => {
 
 app.get('/players', async (req, res) => {
     try {
-        const page = parseInt(req.query.page) || 1; // Get the current page from the query parameters
-        const pageSize = parseInt(req.query.pageSize) || 10; // Get the page size from the query parameters
+        const page = Math.max(parseInt(req.query.page) || 1, 1); // Get the current page from the query parameters
+        const pageSize = Math.min(Math.max(parseInt(req.query.pageSize) || 10, 1), 50); // Get the page size from the query parameters
 
         const totalPlayers = await Player.countDocuments({}); // Get the total number of players in the database
         const totalPages = Math.ceil(totalPlayers / pageSize); // Calculate the total number of pages
 
-        const players = await Player.find({})
+        const players = await Player.find({}).select('-phone')
             .skip((page - 1) * pageSize) // Skip the appropriate number of documents based on the page number
             .limit(pageSize); // Limit the number of documents to be fetched per page
 
@@ -127,7 +127,7 @@ app.get('/addteam', (req, res) => {
 app.get('/team/team1', async function(req, res) {
     const teamName = "Team 1";
     try {
-        const players = await Player.find({ team: teamName }).exec();
+        const players = await Player.find({ team: teamName }).select('-phone').exec();
         res.render('team/team1', { title: "Team 1", players });
     } catch (err) {
         console.error(err);
@@ -138,7 +138,7 @@ app.get('/team/team1', async function(req, res) {
 app.get('/team/team2', async function(req, res) {
     const teamName = "Team 2";
     try {
-        const players = await Player.find({ team: teamName }).exec();
+        const players = await Player.find({ team: teamName }).select('-phone').exec();
         res.render('team/team2', { title: "Team 2", players });
     } catch (err) {
         console.error(err);
@@ -149,7 +149,7 @@ app.get('/team/team2', async function(req, res) {
 app.get('/team/team3', async function(req, res) {
     const teamName = "Team 3";
     try {
-        const players = await Player.find({ team: teamName }).exec();
+        const players = await Player.find({ team: teamName }).select('-phone').exec();
         res.render('team/team3', { title: "Team 3", players });
     } catch (err) {
         console.error(err);
@@ -160,7 +160,7 @@ app.get('/team/team3', async function(req, res) {
 app.get('/team/team4', async function(req, res) {
     const teamName = "Team 4";
     try {
-        const players = await Player.find({ team: teamName }).exec();
+        const players = await Player.find({ team: teamName }).select('-phone').exec();
         res.render('team/team4', { title: "Team 4", players });
     } catch (err) {
         console.error(err);
@@ -171,7 +171,7 @@ app.get('/team/team4', async function(req, res) {
 app.get('/team/team5', async function(req, res) {
     const teamName = "Team 5";
     try {
-        const players = await Player.find({ team: teamName }).exec();
+        const players = await Player.find({ team: teamName }).select('-phone').exec();
         res.render('team/team5', { title: "Team 5", players });
     } catch (err) {
         console.error(err);
@@ -182,7 +182,7 @@ app.get('/team/team5', async function(req, res) {
 app.get('/team/team6', async function(req, res) {
     const teamName = "Team 6";
     try {
-        const players = await Player.find({ team: teamName }).exec();
+        const players = await Player.find({ team: teamName }).select('-phone').exec();
         res.render('team/team6', { title: "Team 6", players });
     } catch (err) {
         console.error(err);
@@ -193,7 +193,7 @@ app.get('/team/team6', async function(req, res) {
 app.get('/team/team7', async function (req, res)  {
     const teamName = "Team 7";
     try {
-        const players = await Player.find({ team: teamName }).exec();
+        const players = await Player.find({ team: teamName }).select('-phone').exec();
         res.render('team/team7', { title: "Team 7", players });
     } catch (err) {
         console.error(err);
@@ -204,7 +204,7 @@ app.get('/team/team7', async function (req, res)  {
 app.get('/team/team8', async function(req, res) {
     const teamName = "Team 8";
     try {
-        const players = await Player.find({ team: teamName }).exec();
+        const players = await Player.find({ team: teamName }).select('-phone').exec();
         res.render('team/team8', { title: "Team 8", players });
     } catch (err) {
         console.error(err);
@@ -215,7 +215,7 @@ app.get('/team/team8', async function(req, res) {
 app.get('/team/team9', async function(req, res) {
     const teamName = "Team 9";
     try {
-        const players = await Player.find({ team: teamName }).exec();
+        const players = await Player.find({ team: teamName }).select('-phone').exec();
         res.render('team/team9', { title: "Team 9", players });
     } catch (err) {
         console.error(err);
@@ -226,7 +226,7 @@ app.get('/team/team9', async function(req, res) {
 app.get('/team/team10', async function(req, res) {
     const teamName = "Team 10";
     try {
-        const players = await Player.find({ team: teamName }).exec();
+        const players = await Player.find({ team: teamName }).select('-phone').exec();
         res.render('team/team10', { title: "Team 10", players });
     } catch (err) {
         console.error(err);
@@ -234,48 +234,16 @@ app.get('/team/team10', async function(req, res) {
     }
 });
 
-// Handle GET requests for /aplayers
-app.get('/aplayers', async (req, res) => {
-    var user = req.query.username;
-    var pass = req.query.password;
-  
-    if (isAdmin(user, pass)) {
-      try {
-        const page = parseInt(req.query.page) || 1; // Get the current page from the query parameters
-        const pageSize = parseInt(req.query.pageSize) || 10; // Get the page size from the query parameters
-    
-        const totalPlayers = await Player.countDocuments({}); // Get the total number of players in the database
-        const totalPages = Math.ceil(totalPlayers / pageSize); // Calculate the total number of pages
-    
-        const players = await Player.find({})
-          .skip((page - 1) * pageSize) // Skip the appropriate number of documents based on the page number
-          .limit(pageSize); // Limit the number of documents to be fetched per page
-    
-        res.render('aplayers', {
-          title: 'Admin',
-          data: players,
-          currentPage: page,
-          totalPages: totalPages,
-          pageSize: pageSize
-        });
-      } catch (err) {
-        console.error(err);
-        res.status(500).send('Internal Server Error');
-      }
-    } else {
-      res.send("Invalid password");
-    }
-  });
-  
-  
+// The admin list opens only from the login form, so the login never sits in an address.
+app.get('/aplayers', (req, res) => res.redirect('/admin'));
 
 app.post('/aplayers', async (req, res) => {
     var user = req.body.username;
     var pass = req.body.password;
     if(isAdmin(user, pass)){
         try {
-            const page = parseInt(req.query.page) || 1; // Get the current page from the query parameters
-            const pageSize = parseInt(req.query.pageSize) || 10; // Get the page size from the query parameters
+            const page = 1;
+            const pageSize = 1000; // one page: the list is small
 
             const totalPlayers = await Player.countDocuments({}); // Get the total number of players in the database
             const totalPages = Math.ceil(totalPlayers / pageSize); // Calculate the total number of pages
@@ -335,6 +303,9 @@ app.post("/register", async (req, res) => {
 
 
 app.post('/teamval', async function(req, res) {
+    if (!isAdmin(req.body.username, req.body.password)) {
+      return res.status(403).send('Invalid password');
+    }
     try {
       const playerId = req.body.playerId;
       const teamnum = req.body.teamnum;
@@ -345,11 +316,7 @@ app.post('/teamval', async function(req, res) {
         { $set: { team: teamName } }
       );
       
-      const page = parseInt(req.query.page) || 1; // Get the current page from the query parameters
-      const pageSize = parseInt(req.query.pageSize) || 10; // Get the page size from the query parameters
-  
-      // Redirect back to the same page with the same pagination settings
-      res.redirect(`/aplayers?page=${page}&pageSize=${pageSize}&username=${encodeURIComponent(process.env.ADMIN_USER)}&password=${encodeURIComponent(process.env.ADMIN_PASSWORD)}`);
+      res.redirect('/admin');
 
     } catch (err) {
       console.error(err);
