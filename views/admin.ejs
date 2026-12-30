@@ -1,27 +1,45 @@
-<!DOCTYPE html>
-<html lang="en">
-<%- include('./partials/head.ejs') %>
-
-    <body>
-        <div class="container">
-            <%- include('./partials/sidebar.ejs') %>
-                <div class="form-container form-short">
-                    <h1 class="form-header">Player Team Registration</h1>
-                    <form action="/aplayers" method="post" clas="inputcontainer">
-                        <input class="form-input" type="text" id="username" name="username"
-                            placeholder="username"><br><br>
-                        <input class="form-input" type="password" id="password" name="password"
-                            placeholder="password"><br><br>
-                        <input type="submit" class="form-submit">
-                    </form>
-                </div>
-        </div>
-        <%- include('./partials/footer.ejs') %>
-    </body>
-        <script type="text/javascript">
-            function preventBack() { window.history.forward();}
-            setTimeout("preventBack()", 0);
-            window.onunload = function () { null };
-        </script>
-    <html>
-        
+<%- include('partials/head') %>
+<div class="row"><h1>Admin</h1><form method="post" action="/admin/logout"><button class="button plain" type="submit">Sign out</button></form></div>
+<% const messages = { team: 'Team saved.', removed: 'Player removed.', phones: 'All phone numbers erased.' }; %>
+<% if (Object.hasOwn(messages, done)) { %><p class="ok" role="status"><%= messages[done] %></p><% } %>
+<p><%= players.length %> players</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Players">
+  <table>
+    <thead><tr><th scope="col">Name</th><th scope="col">Phone</th><th scope="col">Branch</th><th scope="col">Semester</th><th scope="col">Plays as</th><th scope="col">Team</th><th scope="col">Remove</th></tr></thead>
+    <tbody>
+      <% for (const player of players) { %>
+      <tr>
+        <td><%= player.fullname %></td>
+        <td><%= player.phone || 'Erased' %></td>
+        <td><%= BRANCHES[player.branch] || player.branch %></td>
+        <td><%= SEMESTERS[player.semester] || player.semester %></td>
+        <td><%= roleText(player) || 'Not given' %></td>
+        <td>
+          <form method="post" action="/admin/players/<%= player._id %>/team" class="inline">
+            <select name="team" aria-label="Team for <%= player.fullname %>">
+              <option value="none">No team</option>
+              <% for (const team of TEAMS) { %><option<%= player.team === team ? ' selected' : '' %>><%= team %></option><% } %>
+            </select>
+            <button type="submit">Save</button>
+          </form>
+        </td>
+        <td>
+          <details>
+            <summary>Remove</summary>
+            <form method="post" action="/admin/players/<%= player._id %>/remove"><button class="danger" type="submit">Yes, remove <%= player.fullname %></button></form>
+          </details>
+        </td>
+      </tr>
+      <% } %>
+    </tbody>
+  </table>
+</div>
+<section class="card">
+  <h2>Erase all phone numbers</h2>
+  <p>This deletes the phone number of every player. It cannot be undone.</p>
+  <form method="post" action="/admin/phones/erase" class="inline">
+    <label>Type ERASE <input name="confirm" required pattern="ERASE" autocomplete="off"></label>
+    <button class="danger" type="submit">Erase phone numbers</button>
+  </form>
+</section>
+<%- include('partials/foot') %>

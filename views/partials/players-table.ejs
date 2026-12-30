@@ -1,0 +1,17 @@
+<div class="table-wrap" tabindex="0" role="region" aria-label="Players">
+  <table>
+    <thead><tr><th scope="col">No.</th><th scope="col">Name</th><th scope="col">Branch</th><th scope="col">Semester</th><th scope="col">Plays as</th><% if (showTeam) { %><th scope="col">Team</th><% } %></tr></thead>
+    <tbody>
+      <% players.forEach((player, index) => { %>
+      <tr>
+        <td><%= first + index %></td>
+        <td><%= player.fullname %></td>
+        <td><%= BRANCHES[player.branch] || player.branch %></td>
+        <td><%= SEMESTERS[player.semester] || player.semester %></td>
+        <td><%= roleText(player) || 'Not given' %></td>
+        <% if (showTeam) { %><td><%= TEAMS.includes(player.team) ? player.team : 'No team yet' %></td><% } %>
+      </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>

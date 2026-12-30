@@ -1,0 +1,51 @@
+<%- include('partials/head') %>
+<section class="hero">
+  <div>
+    <h1>Sportify Premier League 2023</h1>
+    <p>The student cricket league of Government Engineering College, Bhavnagar.</p>
+    <p class="actions"><a class="button" href="/teams">See the teams</a> <a class="button plain" href="/players">See all players</a></p>
+  </div>
+</section>
+<% if (registrationOpen) { %>
+<section class="card" id="register">
+  <h2>Register as a player</h2>
+  <% if (errors.length) { %>
+  <div class="error" role="alert"><p>Please check these:</p><ul><% errors.forEach((error) => { %><li><%= error %></li><% }) %></ul></div>
+  <% } %>
+  <form method="post" action="/register" class="grid">
+    <label>Full name <input name="fullname" required minlength="2" maxlength="60" autocomplete="name" value="<%= values.fullname %>"></label>
+    <label>Mobile number <input name="phone" type="tel" inputmode="numeric" required pattern="[6-9][0-9]{9}" maxlength="10" autocomplete="tel-national" value="<%= values.phone %>" aria-describedby="phone-note"></label>
+    <p id="phone-note" class="note">10 digits. Only the organisers can see it.</p>
+    <label>Branch
+      <select name="branch" required>
+        <option value="">Choose</option>
+        <% for (const [value, label] of Object.entries(BRANCHES)) { %><option value="<%= value %>"<%= values.branch === value ? ' selected' : '' %>><%= label %></option><% } %>
+      </select>
+    </label>
+    <label>Semester
+      <select name="semester" required>
+        <option value="">Choose</option>
+        <% for (const [value, label] of Object.entries(SEMESTERS)) { %><option value="<%= value %>"<%= values.semester === value ? ' selected' : '' %>><%= label %></option><% } %>
+      </select>
+    </label>
+    <fieldset>
+      <legend>What do you play as? Choose at least one.</legend>
+      <% for (const [key, role] of Object.entries(ROLES)) { %>
+      <label><%= role.label %>
+        <select name="<%= key %>">
+          <option value="">No</option>
+          <% for (const option of role.options) { %><option<%= values[key] === option ? ' selected' : '' %>><%= option %></option><% } %>
+        </select>
+      </label>
+      <% } %>
+    </fieldset>
+    <button class="button" type="submit">Register</button>
+  </form>
+</section>
+<% } else { %>
+<section class="card">
+  <h2>Registration is closed</h2>
+  <p>The 2023 league is over. The teams and players stay here as a record.</p>
+</section>
+<% } %>
+<%- include('partials/foot') %>

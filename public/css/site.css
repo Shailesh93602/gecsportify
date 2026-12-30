@@ -1,0 +1,66 @@
+:root { --navy: #12233f; --blue: #1d4ed8; --ink: #1c2430; --soft: #52606f; --line: #d5dbe3; --page: #f5f7fa; }
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; font: 1rem/1.6 system-ui, sans-serif; color: var(--ink); background: var(--page); }
+main { flex: 1; padding-block: 2rem; }
+.wrap { width: 100%; max-width: 68rem; margin-inline: auto; padding-inline: 1rem; }
+h1, h2 { line-height: 1.2; color: var(--navy); margin: 0 0 .75rem; }
+h1 { font-size: clamp(1.6rem, 5vw, 2.2rem); }
+h2 { font-size: 1.3rem; }
+a { color: var(--blue); }
+img { max-width: 100%; height: auto; display: block; }
+:focus-visible { outline: 3px solid #f59e0b; outline-offset: 2px; }
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 1rem; top: 1rem; z-index: 1; background: #fff; padding: .5rem 1rem; }
+
+.site-header { background: var(--navy); }
+.site-header .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .25rem 1rem; padding-block: .6rem; }
+.site-header a { color: #fff; text-decoration: none; }
+.brand { display: flex; align-items: center; gap: .6rem; font-weight: 700; font-size: 1.1rem; }
+.brand img { border-radius: 50%; }
+.site-header nav { display: flex; flex-wrap: wrap; gap: .1rem; }
+.site-header nav a { padding: .45rem .6rem; border-radius: .4rem; }
+.site-header nav a:hover, .site-header nav a[aria-current] { background: #2b4269; }
+.site-footer { background: #fff; border-top: 1px solid var(--line); color: var(--soft); font-size: .9rem; }
+.site-footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; }
+
+.hero { min-height: 20rem; display: flex; align-items: flex-end; padding: 1.5rem; border-radius: .8rem; margin-bottom: 1.5rem; color: #fff; background: linear-gradient(rgb(10 20 40 / .35), rgb(10 20 40 / .85)), var(--navy) url("/images/hero.jpg") center / cover; }
+.hero h1 { color: #fff; }
+.card { background: #fff; border: 1px solid var(--line); border-radius: .8rem; padding: 1.25rem; margin-block: 1.5rem; }
+.card > :last-child { margin-bottom: 0; }
+
+.button, button { display: inline-block; font: inherit; font-weight: 600; padding: .55rem 1rem; border: 1px solid var(--blue); border-radius: .5rem; background: var(--blue); color: #fff; text-decoration: none; cursor: pointer; }
+.plain { background: #fff; color: var(--navy); border-color: var(--line); }
+.danger { background: #b42318; border-color: #b42318; }
+.actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-bottom: 0; }
+
+.grid { display: grid; gap: 1rem; max-width: 32rem; }
+.narrow { max-width: 22rem; }
+label { display: grid; gap: .3rem; font-weight: 600; }
+input, select { font: inherit; width: 100%; padding: .55rem .6rem; border: 1px solid #7b8794; border-radius: .4rem; background: #fff; color: var(--ink); }
+fieldset { display: grid; gap: .8rem; border: 1px solid var(--line); border-radius: .5rem; padding: 1rem; margin: 0; min-width: 0; }
+.inline { display: flex; flex-wrap: wrap; gap: .5rem; align-items: end; }
+.inline select { width: auto; }
+.row { display: flex; justify-content: space-between; align-items: start; }
+.note { margin: 0; color: var(--soft); font-size: .9rem; }
+.error, .ok { border-radius: .5rem; padding: .7rem 1rem; }
+.error { background: #fdecea; color: #8f1d14; }
+.ok { background: #e7f6ec; color: #14532d; }
+.error p { margin: 0; }
+
+.table-wrap { overflow-x: auto; background: #fff; border: 1px solid var(--line); border-radius: .8rem; }
+table { border-collapse: collapse; width: 100%; min-width: 44rem; }
+th, td { text-align: left; padding: .6rem .8rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+tbody tr:last-child td { border-bottom: 0; }
+th { background: #eef2f7; color: var(--navy); }
+.pager { display: flex; gap: 1rem; justify-content: center; margin-top: 1rem; }
+
+.teams { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); gap: .8rem; }
+.teams a { display: grid; padding: 1rem; background: #fff; border: 1px solid var(--line); border-radius: .8rem; text-decoration: none; }
+.teams a:hover { border-color: var(--blue); }
+.teams span { color: var(--soft); }
+figure { margin: 2rem 0 0; }
+figure img { border-radius: .8rem; }
+figcaption { color: var(--soft); font-size: .9rem; margin-top: .4rem; }
+td .inline { flex-wrap: nowrap; }
+td button { padding: .3rem .7rem; }
+summary { white-space: nowrap; cursor: pointer; }

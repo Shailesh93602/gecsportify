@@ -1,0 +1,7 @@
+<%- include('partials/head') %>
+<h1><%= title %></h1>
+<% if (players.length) { %>
+<%- include('partials/players-table', { players, first: 1, showTeam: false }) %>
+<% } else { %><p>This team has no players yet.</p><% } %>
+<p><a href="/teams">All teams</a></p>
+<%- include('partials/foot') %>

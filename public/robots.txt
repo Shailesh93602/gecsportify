@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://gecsportify.vercel.app/sitemap.xml
